@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hạt &amp; Hội — Cộng đồng Khám phá &amp; Văn hóa Cà phê Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="12" fill="url(#g1)"/>
+            <ellipse cx="20" cy="20" rx="8.5" ry="11.5" transform="rotate(-22 20 20)" fill="#F6D5A7"/>
+            <path d="M16.5 10C20.5 15.5 18.5 23 23 29.5" stroke="#3B2114" stroke-width="2.4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B2114"/>
+                <stop offset="1" stop-color="#7C4A2D"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Hạt &amp; Hội</span>
+          <span class="brand-tag">Coffee Community</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng các trang">
+        <button type="button" class="nav-tab active" data-nav="home">🏠 Trang chủ</button>
+        <button type="button" class="nav-tab" data-nav="explore">☕ Tìm quán</button>
+        <button type="button" class="nav-tab" data-nav="reviews">⭐ Review</button>
+        <button type="button" class="nav-tab" data-nav="knowledge">📖 Thư viện</button>
+        <button type="button" class="nav-tab" data-nav="qa">💬 Hỏi đáp</button>
+        <button type="button" class="nav-tab" data-nav="brewlog">🧪 Pha &amp; Sự kiện</button>
+        <button type="button" class="nav-tab" data-nav="saved">
+          ❤️ Đã lưu <span class="badge-count" id="savedCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost-sm" id="openRulesBtn">🛡️ Minh bạch</button>
+        <button type="button" class="btn btn-primary" id="openWriteReviewBtn">✍️ Viết Review</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PAGE 1: TRANG CHỦ (#home) — Visual Bento Landing Page
+       ========================================================= -->
+  <section class="page-view active" id="page-home">
+    <div class="hero">
+      <div class="container hero-bento">
+        <div class="hero-left">
+          <div class="eyebrow-badge">✨ 100% Review thật • Rõ lượng đá &amp; topping</div>
+          <h1>Chọn quán đúng gu.<br/><span>Không sợ PR ảo.</span></h1>
+          <p class="hero-sub">Không gian kết nối người yêu cà phê Việt: lọc quán chạy deadline, xem trước gọi <strong>ít đá</strong> có đầy cốc không &amp; học pha chế bài bản.</p>
+
+          <div class="search-pill-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="heroSearchInput" placeholder="Tìm quán Bách Khoa, Tạ Quang Bửu, Cold Brew, V60..." />
+            <button type="button" class="btn btn-accent" id="heroSearchBtn">Tìm quán</button>
+          </div>
+
+          <div class="quick-cards">
+            <button type="button" class="q-card" data-quick-filter="study">
+              <span class="q-emoji">💻</span>
+              <strong>Chạy Deadline</strong>
+              <small>Êm • Đủ ổ cắm</small>
+            </button>
+            <button type="button" class="q-card" data-quick-filter="fullcup">
+              <span class="q-emoji">🧊</span>
+              <strong>Ít đá đầy cốc</strong>
+              <small>Không tụt mood</small>
+            </button>
+            <button type="button" class="q-card" data-quick-filter="bachkhoa">
+              <span class="q-emoji">📍</span>
+              <strong>Khu Bách Khoa</strong>
+              <small>Đi bộ 5 phút</small>
+            </button>
+            <button type="button" class="q-card" data-quick-filter="specialty">
+              <span class="q-emoji">🫘</span>
+              <strong>Hạt Specialty</strong>
+              <small>V60 • Rang mộc</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-collage">
+          <div class="collage-main" data-view-cafe="c1" style="cursor:pointer;">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" alt="Không gian quán cà phê" />
+            <div class="collage-overlay-tag">
+              <span>🔥 Quán hot tuần này quanh ĐHBK</span>
+              <strong>Xưởng Cà Phê Tạ Quang Bửu • 4,8 ★</strong>
+            </div>
+          </div>
+          <div class="collage-sub-row">
+            <div class="collage-sub" data-nav="explore" style="cursor:pointer;">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Khám phá quán" />
+              <span class="mini-float-pill"><strong id="statCafes">8</strong> Quán xác thực →</span>
+            </div>
+            <div class="collage-sub" data-nav="knowledge" style="cursor:pointer;">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80" alt="Thư viện kiến thức" />
+              <span class="mini-float-pill"><strong>3 cấp</strong> Thư viện cà phê →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Portal Sections: Visual Navigation Blocks + Top 3 Featured Cafes -->
+    <div class="container home-body">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title">Khám phá hệ sinh thái Hạt &amp; Hội</h2>
+          <p class="section-sub">Chọn chuyên mục bạn muốn trải nghiệm</p>
+        </div>
+      </div>
+
+      <div class="portal-bento-grid">
+        <div class="portal-card" data-nav="explore">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Tìm quán cà phê" />
+          <div class="portal-overlay">
+            <span class="portal-tag">☕ Tìm quán</span>
+            <h3>Bộ lọc không gian &amp; Thẻ minh bạch món</h3>
+            <span class="portal-cta">Mở trang Tìm quán →</span>
+          </div>
+        </div>
+
+        <div class="portal-card" data-nav="reviews">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Review cộng đồng" />
+          <div class="portal-overlay">
+            <span class="portal-tag">⭐ <span id="statReviews">100+</span> Review thật</span>
+            <h3>Đánh giá thực tế 100% không bán sao</h3>
+            <span class="portal-cta">Xem bảng tin Review →</span>
+          </div>
+        </div>
+
+        <div class="portal-card" data-nav="knowledge">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Thư viện kiến thức" />
+          <div class="portal-overlay">
+            <span class="portal-tag">📖 Thư viện 3 cấp độ</span>
+            <h3>Hiểu hạt Việt, gọi món chuẩn &amp; tự pha ngon</h3>
+            <span class="portal-cta">Vào Thư viện kiến thức →</span>
+          </div>
+        </div>
+
+        <div class="portal-card" data-nav="brewlog">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Nhật ký pha và Workshop" />
+          <div class="portal-overlay">
+            <span class="portal-tag">🧪 Pha chế &amp; Sự kiện</span>
+            <h3>Lưu tỷ lệ V60/Cold Brew &amp; lịch Cupping</h3>
+            <span class="portal-cta">Mở Sổ pha &amp; Workshop →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head-row" style="margin-top:42px;">
+        <div>
+          <h2 class="section-title">Quán được yêu thích nhất tuần này</h2>
+          <p class="section-sub">Xác thực thông tin lượng đá, ổ cắm &amp; nguyên liệu</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-nav="explore">Xem tất cả 8 quán →</button>
+      </div>
+
+      <div class="cafe-grid" id="homeFeaturedGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: TÌM QUÁN (#explore)
+       ========================================================= -->
+  <section class="page-view" id="page-explore">
+    <div class="page-banner banner-explore">
+      <div class="container page-banner-inner">
+        <div>
+          <span class="eyebrow-badge">☕ Khám phá địa điểm</span>
+          <h1>Tìm quán cà phê chuẩn nhu cầu</h1>
+          <p>Lọc theo quận, ổ cắm học tập, chính sách <strong>ít đá vẫn đầy cốc</strong> và giao hàng online.</p>
+        </div>
+        <div class="banner-search">
+          <input type="text" id="globalSearchInput" placeholder="Gõ tên quán, đường, món uống..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="container page-content">
+      <div class="filter-strip">
+        <div class="filter-selects">
+          <select id="districtFilter">
+            <option value="all">📍 Mọi khu vực Hà Nội</option>
+            <option value="Hai Bà Trưng – Bách Khoa">📍 Bách Khoa – Hai Bà Trưng</option>
+            <option value="Đống Đa">📍 Đống Đa</option>
+            <option value="Hoàn Kiếm">📍 Hoàn Kiếm</option>
+            <option value="Tây Hồ">📍 Tây Hồ</option>
+            <option value="Cầu Giấy">📍 Cầu Giấy</option>
+          </select>
+
+          <select id="purposeFilter">
+            <option value="all">🎯 Mọi mục đích</option>
+            <option value="study">💻 Ngồi học / Làm việc</option>
+            <option value="specialty">🫘 Thưởng thức Specialty</option>
+            <option value="hangout">🗣️ Tụ tập bạn bè</option>
+            <option value="takeaway">⚡ Mua mang đi</option>
+          </select>
+
+          <select id="priceFilter">
+            <option value="all">💰 Mọi mức giá</option>
+            <option value="low">💰 Dưới 35.000đ</option>
+            <option value="mid">💰 35.000đ – 60.000đ</option>
+            <option value="high">💰 Trên 60.000đ</option>
+          </select>
+
+          <select id="sortCafesSelect">
+            <option value="rating">🏆 Điểm cao nhất</option>
+            <option value="reviews">💬 Nhiều review nhất</option>
+            <option value="priceAsc">⬇️ Giá thấp đến cao</option>
+          </select>
+        </div>
+
+        <div class="filter-toggles">
+          <label class="pill-toggle"><input type="checkbox" id="chkFullCup" /><span>🧊 Ít đá đầy cốc</span></label>
+          <label class="pill-toggle"><input type="checkbox" id="chkPowerWifi" /><span>🔌 Nhiều ổ cắm</span></label>
+          <label class="pill-toggle"><input type="checkbox" id="chkDelivery" /><span>🛵 Mở giao Online</span></label>
+          <label class="pill-toggle"><input type="checkbox" id="chkTopping" /><span>🥛 Rõ topping</span></label>
+          <button type="button" class="reset-pill" id="resetFiltersBtn">↺ Đặt lại</button>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCountText">Đang hiển thị 8 quán</span>
+      </div>
+
+      <div class="cafe-grid" id="cafeGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: REVIEW CỘNG ĐỒNG (#reviews)
+       ========================================================= -->
+  <section class="page-view" id="page-reviews">
+    <div class="page-banner banner-reviews">
+      <div class="container page-banner-inner">
+        <div>
+          <span class="eyebrow-badge">⭐ Trải nghiệm người thật việc thật</span>
+          <h1>Bảng tin Review Cộng đồng</h1>
+          <p>Cam kết không bán điểm sao • Mọi bài giới thiệu hợp tác đều tách nhãn Tài trợ rõ ràng.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="bannerWriteReviewBtn">✍️ Chia sẻ Review mới</button>
+      </div>
+    </div>
+
+    <div class="container page-content">
+      <div class="filter-pills-bar" id="reviewTagFilters">
+        <button type="button" class="chip-filter active" data-rtag="all">Tất cả bài viết</button>
+        <button type="button" class="chip-filter" data-rtag="Ít đá vẫn đầy cốc">🧊 Ít đá vẫn đầy cốc</button>
+        <button type="button" class="chip-filter" data-rtag="Học bài yên tĩnh">💻 Học bài yên tĩnh</button>
+        <button type="button" class="chip-filter" data-rtag="Ổ cắm &amp; Wifi tốt">🔌 Ổ cắm &amp; Wifi tốt</button>
+        <button type="button" class="chip-filter" data-rtag="Hạt rang thơm rõ vị">🫘 Hạt rang thơm rõ vị</button>
+      </div>
+
+      <div class="reviews-masonry" id="reviewsFeedList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: THƯ VIỆN KIẾN THỨC (#knowledge)
+       ========================================================= -->
+  <section class="page-view" id="page-knowledge">
+    <div class="page-banner banner-knowledge">
+      <div class="container page-banner-inner">
+        <div>
+          <span class="eyebrow-badge">📖 Học cà phê dễ hiểu bằng tiếng Việt</span>
+          <h1>Thư viện Kiến thức 3 Cấp độ</h1>
+          <p>Từ phân biệt Arabica/Robusta cho người mới đến kỹ thuật chiết xuất Pour-over V60 chuyên sâu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container page-content">
+      <div class="filter-pills-bar" id="knowledgeLevelFilters">
+        <button type="button" class="chip-filter active" data-level="all">Tất cả cấp độ (6 bài)</button>
+        <button type="button" class="chip-filter" data-level="Cấp 1: Nhập môn">🌱 Cấp 1: Nhập môn</button>
+        <button type="button" class="chip-filter" data-level="Cấp 2: Hiểu hạt &amp; Dụng cụ">⚙️ Cấp 2: Hạt &amp; Dụng cụ</button>
+        <button type="button" class="chip-filter" data-level="Cấp 3: Chiết xuất sâu">🔬 Cấp 3: Chiết xuất sâu</button>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid"></div>
+
+      <div class="glossary-box">
+        <div class="glossary-head">
+          <h3>⚡ Thẻ thuật ngữ tra nhanh tại quầy Bar</h3>
+          <span>Đọc 10 giây hiểu ngay menu quán Specialty</span>
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 5: DIỄN ĐÀN HỎI - ĐÁP (#qa)
+       ========================================================= -->
+  <section class="page-view" id="page-qa">
+    <div class="page-banner banner-qa">
+      <div class="container page-banner-inner">
+        <div>
+          <span class="eyebrow-badge">💬 Không lo trôi bài như Facebook</span>
+          <h1>Diễn đàn Hỏi – Đáp Cà phê</h1>
+          <p>Câu trả lời hữu ích nhất được cộng đồng bình chọn ghim lên đầu chủ đề.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="toggleAskFormBtn">+ Đặt câu hỏi mới</button>
+      </div>
+    </div>
+
+    <div class="container page-content">
+      <form class="card-form hidden" id="askQuestionForm">
+        <h3>Đặt câu hỏi cho cộng đồng &amp; Barista</h3>
+        <div class="form-row-2">
+          <div>
+            <label for="qaAuthor">Tên / Nickname</label>
+            <input type="text" id="qaAuthor" placeholder="VD: Minh Phúc (SV Bách Khoa)" required />
+          </div>
+          <div>
+            <label for="qaTopic">Nhóm chủ đề</label>
+            <select id="qaTopic">
+              <option value="Tư vấn chọn quán">📍 Tư vấn chọn quán</option>
+              <option value="Dụng cụ &amp; Máy xay">⚙️ Dụng cụ &amp; Máy xay</option>
+              <option value="Hạt cà phê Việt">🫘 Hạt cà phê Việt</option>
+              <option value="Kỹ thuật tự pha">🧪 Kỹ thuật tự pha</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="qaTitle">Tiêu đề câu hỏi</label>
+          <input type="text" id="qaTitle" placeholder="VD: Ngân sách 500k nên mua bộ dụng cụ pha nào cho sinh viên?" required />
+        </div>
+        <div>
+          <label for="qaDetail">Chi tiết nhu cầu</label>
+          <textarea id="qaDetail" rows="2" placeholder="Chia sẻ thêm khẩu vị của bạn..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Đăng câu hỏi</button>
+        </div>
+      </form>
+
+      <div class="qa-list" id="qaList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 6: NHẬT KÝ PHA & SỰ KIỆN (#brewlog)
+       ========================================================= -->
+  <section class="page-view" id="page-brewlog">
+    <div class="page-banner banner-brew">
+      <div class="container page-banner-inner">
+        <div>
+          <span class="eyebrow-badge">🧪 Dành cho Home Brewer &amp; Giao lưu Offline</span>
+          <h1>Sổ tay Pha chế &amp; Lịch Workshop</h1>
+          <p>Lưu thông số tỷ lệ mẻ pha ngon nhất tại nhà &amp; đăng ký thử nếm (cupping) cuối tuần.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container page-content">
+      <div class="two-col-panel">
+        <div>
+          <h2 class="section-title" style="margin-bottom:14px;">📝 Lưu mẻ pha mới</h2>
+          <form class="card-form" id="brewLogForm">
+            <div class="form-row-2">
+              <div>
+                <label for="brewBean">Hạt &amp; Mức rang</label>
+                <input type="text" id="brewBean" placeholder="VD: Arabica Cầu Đất - Rang vừa" required />
+              </div>
+              <div>
+                <label for="brewMethod">Phương pháp</label>
+                <select id="brewMethod">
+                  <option value="Pour-over V60">Pour-over V60</option>
+                  <option value="Phin truyền thống">Phin truyền thống</option>
+                  <option value="Cold Brew ủ lạnh">Cold Brew ủ lạnh</option>
+                  <option value="Espresso / Moka Pot">Espresso / Moka Pot</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-4">
+              <div>
+                <label for="brewDose">Cà phê (g)</label>
+                <input type="number" id="brewDose" value="15" min="5" max="200" required />
+              </div>
+              <div>
+                <label for="brewWater">Nước (ml)</label>
+                <input type="number" id="brewWater" value="225" min="20" max="2000" required />
+              </div>
+              <div>
+                <label for="brewTemp">Nhiệt (°C)</label>
+                <input type="number" id="brewTemp" value="92" min="4" max="100" required />
+              </div>
+              <div>
+                <label for="brewTime">Thời gian</label>
+                <input type="text" id="brewTime" value="2p30s" required />
+              </div>
+            </div>
+            <div>
+              <label for="brewNotes">Hương vị ghi nhận</label>
+              <input type="text" id="brewNotes" placeholder="VD: Hương cam vàng, vị ngọt dịu" required />
+            </div>
+            <button type="submit" class="btn btn-primary">+ Lưu công thức</button>
+          </form>
+
+          <div class="brew-logs-list" id="brewLogsList"></div>
+        </div>
+
+        <div>
+          <h2 class="section-title" style="margin-bottom:14px;">🎟️ Sự kiện &amp; Cupping sắp tới</h2>
+          <div class="events-list" id="eventsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 7: SỔ LƯU CỦA TÔI (#saved)
+       ========================================================= -->
+  <section class="page-view" id="page-saved">
+    <div class="container page-content">
+      <div class="profile-banner">
+        <div>
+          <span class="eyebrow-badge">Hồ sơ thành viên</span>
+          <h2 id="profileBadgeTitle">🌟 Thành viên Khám Phá (Coffee Explorer)</h2>
+          <p id="profileProgressText">Đóng góp đánh giá thực tế để mở khóa huy hiệu Top Reviewer &amp; nhận vé mời thử nếm!</p>
+        </div>
+        <div class="profile-counters">
+          <div><strong id="countSavedCafes">0</strong><span>Quán đã lưu</span></div>
+          <div><strong id="countMyReviews">0</strong><span>Review đã viết</span></div>
+          <div><strong id="countSavedArticles">0</strong><span>Bài cẩm nang</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">❤️ Bộ sưu tập quán cà phê đã lưu</h3>
+      <div class="cafe-grid" id="savedCafesGrid"></div>
+
+      <h3 class="sub-heading">🔖 Bài viết kiến thức đã lưu</h3>
+      <div class="articles-grid" id="savedArticlesGrid"></div>
+    </div>
+  </section>
+
+  <!-- MODAL 1: CHI TIẾT QUÁN -->
+  <div class="modal-backdrop hidden" id="cafeDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg modal-flush">
+      <button type="button" class="modal-close modal-close-float" data-close-modal="cafeDetailModal" aria-label="Đóng">&times;</button>
+      <div id="cafeDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIẾT REVIEW NHANH 45s -->
+  <div class="modal-backdrop hidden" id="writeReviewModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="writeReviewModal" aria-label="Đóng">&times;</button>
+      <h2>✍️ Viết Review nhanh 45 giây</h2>
+      <p class="modal-sub">Tích chọn thẻ thực tế — ngắn gọn, minh bạch cho cộng đồng.</p>
+
+      <form id="quickReviewForm">
+        <div class="form-row-2">
+          <div>
+            <label for="revCafeSelect">Chọn quán</label>
+            <select id="revCafeSelect" required></select>
+          </div>
+          <div>
+            <label for="revDrinkInput">Món đã thử</label>
+            <input type="text" id="revDrinkInput" placeholder="VD: Cold Brew cam sả (ít đá)" required />
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-top:12px;">
+          <div>
+            <label for="revRatingSelect">Điểm trải nghiệm</label>
+            <select id="revRatingSelect">
+              <option value="5">⭐⭐⭐⭐⭐ (5/5 Xuất sắc)</option>
+              <option value="4">⭐⭐⭐⭐ (4/5 Rất tốt)</option>
+              <option value="3">⭐⭐⭐ (3/5 Ổn)</option>
+              <option value="2">⭐⭐ (2/5 Chưa ưng)</option>
+              <option value="1">⭐ (1/5 Kém)</option>
+            </select>
+          </div>
+          <div>
+            <label for="revAuthorInput">Tên / Nickname</label>
+            <input type="text" id="revAuthorInput" placeholder="Để trống nếu muốn ẩn danh" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="group-label">Tích nhanh các điểm đúng với quán:</span>
+          <div class="tag-checkboxes" id="revQuickTags">
+            <label class="tag-pill-check"><input type="checkbox" value="Ít đá vẫn đầy cốc" checked /><span>🧊 Ít đá đầy cốc</span></label>
+            <label class="tag-pill-check"><input type="checkbox" value="Học bài yên tĩnh" /><span>💻 Học bài yên tĩnh</span></label>
+            <label class="tag-pill-check"><input type="checkbox" value="Ổ cắm &amp; Wifi tốt" /><span>🔌 Ổ cắm &amp; Wifi tốt</span></label>
+            <label class="tag-pill-check"><input type="checkbox" value="Hạt rang thơm rõ vị" /><span>🫘 Hạt rang thơm rõ vị</span></label>
+            <label class="tag-pill-check"><input type="checkbox" value="Rõ nguyên liệu &amp; topping" /><span>🥛 Rõ topping</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="revContentInput">Nhận xét ngắn gọn</label>
+          <textarea id="revContentInput" rows="2" placeholder="Hương vị, lượng đá, không gian ngồi..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="writeReviewModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Đăng đánh giá</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ĐỌC BÀI VIẾT KIẾN THỨC -->
+  <div class="modal-backdrop hidden" id="articleModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg modal-flush">
+      <button type="button" class="modal-close modal-close-float" data-close-modal="articleModal" aria-label="Đóng">&times;</button>
+      <div id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Hạt &amp; Hội — Cộng đồng Yêu thích Cà phê Việt Nam</strong>
+        <span>Sản phẩm MVP Học phần CH2021 • Đại học Bách Khoa Hà Nội (12/2026)</span>
+      </div>
+      <div class="footer-motto">“Một cộng đồng – Nhiều trải nghiệm – Cùng khám phá văn hóa cà phê.”</div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
